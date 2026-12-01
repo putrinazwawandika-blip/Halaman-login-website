@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man & CV Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== LOGIN SPIDER-MAN ===== */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: white;
+  background:
+    radial-gradient(circle at top, #263d70, transparent 45%),
+    linear-gradient(145deg, #050812, #101d38, #8c111e);
+}
+
+.login-container {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  padding: 40px 28px;
+  border-radius: 24px;
+  background: rgba(9, 14, 28, 0.96);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 35px rgba(220,20,40,0.3);
+  text-align: center;
+}
+
+.spider {
+  font-size: 65px;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.login-container h1 {
+  color: #ff3348;
+  font-size: 32px;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: #a8c8ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 12px 0 28px;
+}
+
+.input-box {
+  margin-bottom: 15px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 15px;
+  background: #111c31;
+  color: white;
+  border: 1px solid #35496c;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-container input:focus {
+  border-color: #ed263b;
+  box-shadow: 0 0 10px #ed263b55;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #b81428, #f13145);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #e52d3e66;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  background: #242c3d;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.close-btn:hover {
+  background: #c91e32;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #7e90ad;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* ===== HALAMAN KOSONG ===== */
+.blank-page {
+  min-height: 100vh;
+  background: white;
+}
+
+/* ===== HALAMAN UTAMA ===== */
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e5ebff, #eee5ff, #f5eaff);
+}
+
+.home-card {
+  width: 100%;
+  max-width: 590px;
+  position: relative;
+  padding: 65px 35px 45px;
+  background: white;
+  border-radius: 38px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(118,85,165,0.12);
+}
+
+.home-card h2 {
+  color: #6950a5;
+  font-size: 38px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.home-subtitle {
+  color: #888;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 38px;
+}
+
+.home-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #f0edfa;
+  color: #555;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.home-close:hover {
+  background: #ff4d6d;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.website-btn {
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 22px;
+  margin-bottom: 23px;
+  text-decoration: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.website-btn:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.1);
+}
+
+.website1 {
+  background: linear-gradient(135deg, #9252f5, #a15cf8);
+}
+
+.website2 {
+  background: linear-gradient(135deg, #0875f5, #1688ff);
+}
+
+.website3 {
+  background: linear-gradient(135deg, #f52196, #ff39ad);
+}
+
+.home-footer {
+  margin-top: 38px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* ===== ANIMASI ===== */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ===== RESPONSIVE HP ===== */
+@media (max-width: 480px) {
+  .home-card {
+    padding: 65px 24px 40px;
+    border-radius: 30px;
+  }
+
+  .home-card h2 {
+    font-size: 32px;
+  }
+
+  .home-subtitle {
+    font-size: 15px;
+  }
+
+  .website-btn {
+    min-height: 75px;
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SPIDER-MAN -->
+<section class="login-page" id="loginPage">
+  <div class="login-container">
+
+    <button class="close-btn" type="button" onclick="closeLogin()">×</button>
+
+    <div class="spider">🕷️</div>
+
+    <h1>SPIDER-MAN</h1>
+    <p class="subtitle">WELCOME TO NEW YORK</p>
+
+    <form onsubmit="login(event)">
+      <div class="input-box">
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter Username"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <div class="input-box">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter Password"
+          required
+        >
+      </div>
+
+      <button class="login-btn" type="submit">LOGIN</button>
+    </form>
+
+    <p class="footer">YOUR FRIENDLY NEIGHBORHOOD</p>
+  </div>
+</section>
+
+<!-- HALAMAN UTAMA -->
+<section class="home-page" id="homePage" hidden>
+  <div class="home-card">
+
+    <button class="home-close" type="button" onclick="closeHome()">×</button>
+
+    <h2>Halaman Utama</h2>
+
+    <p class="home-subtitle">
+      Silakan pilih website yang ingin dibuka
+    </p>
+
+    <a href="#" class="website-btn website1">Website 1</a>
+
+    <a href="#" class="website-btn website2">Website 2</a>
+
+    <a href="#" class="website-btn website3">Website 3</a>
+
+    <p class="home-footer">© 2026 | Portofolio &amp; Dokumen</p>
+
+  </div>
+</section>
+
+<!-- HALAMAN KOSONG SAAT LOGIN DITUTUP -->
+<section id="blankPage" class="blank-page" hidden></section>
+
+<script>
+const PASSWORD = "2585";
+
+// LOGIN
+function login(event) {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (username === "" || password === "") {
+    alert("Username dan password harus diisi!");
+    return;
+  }
+
+  if (password !== PASSWORD) {
+    alert("Password salah!");
+    return;
+  }
+
+  document.getElementById("loginPage").hidden = true;
+  document.getElementById("homePage").hidden = false;
+}
+
+// CLOSE LOGIN -> HALAMAN KOSONG
+function closeLogin() {
+  document.getElementById("loginPage").hidden = true;
+  document.getElementById("homePage").hidden = true;
+  document.getElementById("blankPage").hidden = false;
+}
+
+// CLOSE HALAMAN UTAMA -> KEMBALI LOGIN
+function closeHome() {
+  document.getElementById("homePage").hidden = true;
+  document.getElementById("loginPage").hidden = false;
+  document.getElementById("password").value = "";
+}
+</script>
+
+</body>
+</html>
